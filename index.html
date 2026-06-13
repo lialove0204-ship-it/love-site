@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E&L ❤️</title>
+
+<style>
+.bunny-btn {
+    position: fixed;
+    left: 90px;   /* рядом с луной */
+    bottom: 20px;
+
+    width: 60px;
+    height: 60px;
+
+    background: white;
+    border: none;
+    border-radius: 50%;
+
+    font-size: 26px;
+    cursor: pointer;
+
+    z-index: 10000;
+
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}
+.bunny {
+    position: fixed;
+    bottom: -40px;
+    font-size: 30px;
+    pointer-events: none;
+    z-index: 9999;
+    animation: flyUp 4s linear forwards;
+}
+
+@keyframes flyUp {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-120vh);
+        opacity: 0;
+    }
+}
+.night-mode {
+    background: linear-gradient(135deg, #0f0f1a, #24183a);
+    transition: 1s;
+}
+
+.night-mode .card {
+    background: rgba(255,255,255,0.08);
+    box-shadow: 0 0 20px rgba(255,255,255,0.1);
+}
+
+.night-mode .calendar-bg {
+    background: rgba(255,255,255,0.08);
+}
+
+.night-btn {
+    position: fixed;
+    left: 20px;
+    bottom: 20px;
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    z-index: 9999;
+}
+.night-btn {
+    box-shadow: 0 0 15px rgba(255,255,255,0.3);
+}
+
+.moon {
+    display: none;
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    font-size: 70px;
+    z-index: 3;
+}
+
+.stars {
+    display: none;
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    color: white;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: 0.2;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.night-mode .moon,
+.night-mode .stars {
+    display: block;
+}
+.stories-row {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 10px 0;
+    scrollbar-width: thin;
+}
+
+.story {
+    min-width: 140px;
+    flex-shrink: 0;
+    text-align: center;
+}
+
+.story img {
+    width: 140px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 14px;
+    display: block;
+}
+
+.story p {
+    font-size: 12px;
+    margin-top: 6px;
+    line-height: 1.2;
+}
+
+.stories-row::-webkit-scrollbar {
+    height: 6px;
+}
+
+.stories-row::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.4);
+    border-radius: 10px;
+}
+.image-viewer {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    z-index: 9999;
+
+    justify-content: center;
+    align-items: center;
+}
+
+.image-viewer img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 12px;
+}
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        color: white;
+        text-align: center;
+        overflow: auto;
+    }
+
+    .container {
+        padding: 30px;
+        position: relative;
+        z-index: 2;
+    }
+
+    h1 {
+        margin-top: 30px;
+        font-size: 4em;
+    }
+
+    .card {
+        background: rgba(255,255,255,0.15);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 20px;
+        margin: 20px auto;
+        max-width: 500px;
+    }
+
+    button {
+        background: white;
+        color: #ff5e78;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 12px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        transform: scale(1.05);
+    }
+
+    #secret {
+        display: none;
+        margin-top: 15px;
+        font-size: 18px;
+    }
+
+    .counter {
+        font-size: 28px;
+        font-weight: bold;
+    }
+
+    /* 💖 СЕРДЕЧКИ */
+    .hearts {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 1;
+    }
+
+    .hearts span {
+        position: absolute;
+        bottom: -50px;
+        font-size: 20px;
+        animation: floatUp 6s linear infinite;
+        opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0); opacity: 0; }
+        10% { opacity: 1; }
+        100% { transform: translateY(-110vh); opacity: 0; }
+    }
+
+    .hearts span:nth-child(1) { left: 5%; animation-delay: 0s; }
+    .hearts span:nth-child(2) { left: 15%; animation-delay: 1s; }
+    .hearts span:nth-child(3) { left: 25%; animation-delay: 2s; }
+    .hearts span:nth-child(4) { left: 35%; animation-delay: 3s; }
+    .hearts span:nth-child(5) { left: 45%; animation-delay: 1.5s; }
+    .hearts span:nth-child(6) { left: 55%; animation-delay: 2.5s; }
+    .hearts span:nth-child(7) { left: 65%; animation-delay: 0.5s; }
+    .hearts span:nth-child(8) { left: 75%; animation-delay: 3.5s; }
+
+    .gallery img {
+        width: 140px;
+        height: 140px;
+        object-fit: cover;
+        border-radius: 15px;
+        margin: 5px;
+    }
+
+    /* 📅 КАЛЕНДАРЬ НА ФОНЕ */
+   .calendar-bg {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+
+    width: 180px;
+    padding: 12px;
+
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(10px);
+
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.9);
+
+    z-index: 1;
+    pointer-events: none;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.calendar-bg div {
+    text-align: center;
+    padding: 6px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.15);
+}
+</style>
+</head>
+
+<!-- 📅 КАЛЕНДАРЬ (ФОН) -->
+<div class="calendar-bg">
+    <div>Фев 13 </div>
+    <div>Мар 13 </div>
+    <div>Апр 13 </div>
+    <div>Апр 25 </div>
+    <div>Май 13 </div>
+    <div>Май 25 </div>
+    <div>Июн 13 </div>
+    <div>Июн 25 </div>
+</div>
+
+<!-- 💖 сердечки -->
+<div class="hearts">
+    <span>❤️</span>
+    <span>💖</span>
+    <span>💕</span>
+    <span>💗</span>
+    <span>❤️</span>
+    <span>💖</span>
+    <span>💕</span>
+    <span>💗</span>
+</div>
+<div class="moon">🌙</div>
+
+<div class="stars">
+    <div class="star" style="top:10%; left:15%;">✦</div>
+    <div class="star" style="top:20%; left:70%;">✦</div>
+    <div class="star" style="top:35%; left:40%;">✦</div>
+    <div class="star" style="top:15%; left:90%;">✦</div>
+    <div class="star" style="top:50%; left:20%;">✦</div>
+    <div class="star" style="top:65%; left:80%;">✦</div>
+    <div class="star" style="top:75%; left:50%;">✦</div>
+</div>
+<!-- 🎵 музыка -->
+<audio id="music" autoplay loop>
+    <source src="Hers_-_Harvey_(musmore.org).mp3" type="audio/mpeg">
+</audio>
+<div class="container">
+
+    <h1>E&L ❤️</h1>
+
+    <div class="card">
+        <h2>132 days together</h2>
+        <p>
+            13 февраля мы познакомились благодаря<br>
+            Осидисе и с каждым днём я влюбляюсь<br>
+            в тебя лишь сильнее, ангел
+        </p>
+    </div>
+
+    <div class="card gallery">
+        <h2>Моя крошечная</h2>
+        <img src="mylove1.jpg">
+        <img src="mylove2.jpg">
+    </div>
+<div class="card stories">
+    <h2>Ну тупамы хихихи</h2>
+
+    <div class="stories-row">
+
+        <div class="story">
+            <img src="1message.jpg" onclick="openImage(this.src)">
+            <p>наше первое сообщение в чате</p>
+        </div>
+
+        <div class="story">
+            <img src="1present.jpg" onclick="openImage(this.src)">
+            <p>твой первый подарок мне</p>
+        </div>
+
+        <div class="story">
+            <img src="1зщуь.jpg" onclick="openImage(this.src)">
+            <p>твой первый стих мне</p>
+        </div>
+
+        <div class="story">
+            <img src="1bsgame.jpg" onclick="openImage(this.src)">
+            <p>наш первый поход в бравл</p>
+        </div>
+
+        <div class="story">
+            <img src="1daydate.jpg" onclick="openImage(this.src)">
+            <p>первый день отношений</p>
+        </div>
+
+        <div class="story">
+            <img src="1an.jpg" onclick="openImage(this.src)">
+            <p>первая мини-годовщина</p>
+        </div>
+
+        <div class="story">
+            <img src="1roblox.jpg" onclick="openImage(this.src)">
+            <p>первый поход в роблокс</p>
+        </div>
+
+    </div>
+</div>
+
+    <div class="card">
+        <h2>Мы знакомы</h2>
+        <div class="counter" id="knowDays"></div>
+    </div>
+
+    <div class="card">
+<h2>Мы встречаемся</h2>
+        <div class="counter" id="loveDays"></div>
+    </div>
+
+    <div class="card">
+        <h2>Почему ты особенная (топ причин )</h2>
+        <p id="reason">Нажми кнопку (нажимай не один раз) ❤️</p>
+        <button onclick="newReason()">❤️</button>
+    </div>
+
+    <div class="card">
+        <h2>Секретное сообщение</h2>
+        <button onclick="showSecret()">Открыть</button>
+        <div id="secret">
+          Моя любимая девочка, я хочу поздравить<br>
+	  нас с двумя месяцами и вот попыталась<br>
+	  сделать что-то типо сайтика, правда мои<br>
+	  навыки программирования очень далеки от идеала.<br>
+	  Более длинное поздравление я всё же отправлю<br>
+ 	  отдельно, но я хочу и тут поблагодарить<br>
+	  тебя за то время что мы вместе. Твоё<br>
+	  присутствие в моей жизни явно поменяло<br>
+	  её в лучшую сторону. Рядом с тобой я могу<br> 
+	  расслабиться и не думать о насущных проблемах.<br>
+	  Ты как глоток свежего воздуха, как лёд в<br>
+	  самые жаркие дни, как плед зимой. Я люблю<br>
+	  в тебе всё: от твоих невероятных веснушек,<br>
+	  до твоей нежности. Я правда сияю с тобой.<br>
+	  	Love you, my lovely kitten!
+        </div>
+    </div>
+
+</div>
+
+<script>
+const bunnies = [
+    "bunny1.png",
+    "bunny2.png",
+    "bunny3.png"
+];
+
+function spawnBunnyBurst() {
+    for (let i = 0; i < 15; i++) {
+        setTimeout(() => {
+            const span = document.createElement("div");
+
+            span.className = "bunny";
+            span.innerText = "🐰";
+
+            span.style.left = Math.random() * window.innerWidth + "px";
+            span.style.animationDuration = (3 + Math.random() * 2) + "s";
+            span.style.fontSize = (20 + Math.random() * 25) + "px";
+
+            document.body.appendChild(span);
+
+            setTimeout(() => {
+                span.remove();
+            }, 6000);
+
+        }, i * 100);
+    }
+}
+
+document.getElementById("music").volume = 1;
+
+const today = new Date("2026-06-25");
+
+// знакомы
+const knowStart = new Date("2026-02-13");
+
+//  встречаемся
+const loveStart = new Date("2026-04-25");
+
+const knowDiff = Math.floor((today - knowStart) / (1000 * 60 * 60 * 24));
+const loveDiff = Math.floor((today - loveStart) / (1000 * 60 * 60 * 24));
+
+document.getElementById("knowDays").textContent =
+    knowDiff + " дней ";
+
+document.getElementById("loveDays").textContent =
+    loveDiff + " дней ";
+
+const reasons = [
+    "Ты заставляешь меня улыбаться",
+    "Ты невероятно красива",
+    "Ты делаешь мои дни лучше",
+    "С тобой спокойно и тепло",
+    "У тебя чудесные глазки",
+    "Твой смех - лучшая музыка для ушей",
+    "Шутки у тебя самые смешные",
+    "Твои стихи хочется перечитывать вечно",
+    "Ни одна кондитерская не сравнится с твоей выпечкой",
+    "У тебя трусослетательная фигура", 
+    "Я очень тебя ценю"
+];
+
+function newReason() {
+    const random =
+        reasons[Math.floor(Math.random() * reasons.length)];
+
+    document.getElementById("reason").textContent = random;
+}
+
+function showSecret() {
+    document.getElementById("secret").style.display = "block";
+}
+function openImage(src) {
+    document.getElementById("viewerImg").src = src;
+    document.getElementById("imageViewer").style.display = "flex";
+}
+
+function closeImage() {
+    document.getElementById("imageViewer").style.display = "none";
+}
+ 
+let isNight = false;
+
+function toggleNight() {
+    document.body.classList.toggle("night-mode");
+
+    const music = document.getElementById("music");
+
+    const isNight = document.body.classList.contains("night-mode");
+
+    // ❗ сразу останавливаем старую музыку
+    music.pause();
+    music.currentTime = 0;
+
+    // меняем трек
+    music.src = isNight ? "ночнаяпесня.mp3" : "Hers_-_Harvey_(musmore.org).mp3";
+
+    // запускаем новую
+    music.load();
+    music.play();
+}
+
+function fadeIn(audio) {
+    let vol = 0;
+    audio.volume = 0;
+
+    const fade = setInterval(() => {
+        if (vol < 0.95) {
+            vol += 0.05;
+            audio.volume = vol;
+        } else {
+            clearInterval(fade);
+            audio.volume = 1;
+        }
+    }, 50);
+}
+</script>
+<div id="imageViewer" class="image-viewer" onclick="closeImage()">
+    <img id="viewerImg">
+</div>
+<button class="night-btn" onclick="toggleNight()">
+    🌙
+</button>
+<button class="bunny-btn" onclick="spawnBunnyBurst()">
+🐰
+</button>
+</body>
+</html>
